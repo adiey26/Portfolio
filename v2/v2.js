@@ -115,17 +115,7 @@ const TAGS = [
 ];
 const cards = [...document.querySelectorAll('#cards .card')];
 const cardTags = cards.map(c => c.dataset.tags.split(' '));
-const counts = Object.fromEntries(TAGS.map(([k]) => [k, cardTags.filter(t => t.includes(k)).length]));
-const maxCount = Math.max(...Object.values(counts));
 const slicerBtns = [...document.querySelectorAll('#slicers button')];
-slicerBtns.forEach(b => {
-  const f = b.dataset.f, cnt = b.querySelector('.cnt');
-  if (cnt) cnt.textContent = f === 'all' ? cards.length : counts[f];
-});
-const hbarsEl = $('hbars');
-hbarsEl.innerHTML = TAGS.map(([k, label]) =>
-  `<div class="hbar" data-f="${k}" title="Filter by ${label}"><span>${label}</span><span class="track"><span class="fill"></span></span><span class="n">${counts[k]}</span></div>`).join('');
-const hbars = [...hbarsEl.children];
 
 function applyFilter(f) {
   slicerBtns.forEach(b => {
@@ -145,23 +135,11 @@ function applyFilter(f) {
       c.classList.add('enter');
     }
   });
-  hbars.forEach(h => {
-    h.classList.toggle('sel', h.dataset.f === f);
-    h.classList.toggle('dim', f !== 'all' && h.dataset.f !== f);
-  });
-  const label = f === 'all' ? 'all skills' : TAGS.find(t => t[0] === f)[1];
-  $('matchCount').textContent = `${hits} of ${cards.length} items · ${label}`;
+  $('matchCount').textContent = f === 'all'
+    ? 'Showing all roles and projects'
+    : `Highlighted: where I used ${TAGS.find(t => t[0] === f)[1]}`;
 }
 slicerBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.f)));
-hbars.forEach(h => h.addEventListener('click', () => {
-  applyFilter(h.classList.contains('sel') ? 'all' : h.dataset.f);
-}));
-// grow the bars when the report scrolls in
-new IntersectionObserver(([e], obs) => {
-  if (!e.isIntersecting) return;
-  hbars.forEach((h, i) => setTimeout(() => h.querySelector('.fill').style.setProperty('--w', (counts[h.dataset.f] / maxCount * 100) + '%'), i * 80));
-  obs.disconnect();
-}, { threshold: 0.3 }).observe(hbarsEl);
 applyFilter('all');
 
 /* ---------- Impact scrollytelling ---------- */
