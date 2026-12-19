@@ -2,7 +2,7 @@ const root = document.documentElement;
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMAIL = 'adityalal87@gmail.com';
-const RESUME = '../assets/Aditya_Lal_Resume.pdf';
+const RESUME = 'assets/Aditya_Lal_Resume.pdf';
 
 /* ---------- Toast + copy email ---------- */
 const toast = $('toast');

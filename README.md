@@ -2,10 +2,12 @@
 
 Plain HTML, CSS and JavaScript. There is no build step, so GitHub Pages can serve it as it is.
 
-- `index.html`: all the content (edit the text here)
-- `style.css`: colours and layout (the accent colours are `--accent` and `--accent-2` at the top)
-- `script.js`: dark mode, mobile menu, scroll animations
-- `assets/Aditya_Lal_Resume.pdf`: the file the "Download Resume" button serves (replace it to update)
+- `index.html`: all the content of the main site (edit the text here)
+- `v2.css`: colours and layout (the brand colour is `--brand` at the top)
+- `v2.js`: dark mode, skill filter, quick menu (Ctrl K), scroll animations
+- `assets/Aditya_Lal_Resume.pdf`: the file every "Download resume" button serves (replace it to update)
+- `v1/`: the earlier dark design with the live SQL console, still online at `/portfolio/v1/`
+- `v2/`: redirects the old `/portfolio/v2/` address to the main site
 
 ## Preview locally
 
