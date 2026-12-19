@@ -14,12 +14,7 @@
   <script>try { const t = localStorage.getItem('v2-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
-
-  <!-- scroll-drawn trend line behind the top of the page -->
-  <svg class="trend" id="trend" viewBox="0 0 1440 1400" preserveAspectRatio="none" aria-hidden="true">
-    <path id="trendPath" pathLength="1" d="M-20 520 C 120 500, 200 380, 330 420 S 520 610, 660 470 S 880 180, 1010 300 S 1200 520, 1320 260 S 1460 120, 1480 140" />
-  </svg>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
 
   <!-- ============ TOP BAR ============ -->
   <header class="bar" id="bar">
@@ -51,8 +46,8 @@
       <div class="hero-foot">
         <p class="hero-copy reveal-up" style="--d:6">Senior BI Developer at <b>Roche</b>. 5 years building Qlik Sense and Power BI on SQL Server and Snowflake, for pharma, healthcare, FMCG and consumer electronics. This page works like one of my dashboards: <b>filter it</b>.</p>
         <div class="hero-btns reveal-up" style="--d:7">
-          <a class="pill-btn dark" href="#work" data-cursor="Filter">Filter my work ↓</a>
-          <a class="pill-btn" href="../assets/Aditya_Lal_Resume.pdf" download data-cursor="PDF">Resume</a>
+          <a class="pill-btn dark" href="#work">Filter my work ↓</a>
+          <a class="pill-btn" href="../assets/Aditya_Lal_Resume.pdf" download>Resume</a>
         </div>
       </div>
     </section>
@@ -89,7 +84,7 @@
         <div class="orbit" aria-hidden="true">
           <div class="orbit-core serif">BI</div>
           <div class="ring r1"><span style="--a:0deg">Qlik</span><span style="--a:120deg">Power BI</span><span style="--a:240deg">DAX</span></div>
-          <div class="ring r2"><span style="--a:30deg">Snowflake</span><span style="--a:150deg">SQL Server</span><span style="--a:270deg">Databricks</span></div>
+          <div class="ring r2"><span style="--a:60deg">Snowflake</span><span style="--a:180deg">SQL Server</span><span style="--a:300deg">Databricks</span></div>
         </div>
       </article>
 
@@ -113,7 +108,7 @@
         </ul>
       </article>
 
-      <a class="tile t-resume rise" href="../assets/Aditya_Lal_Resume.pdf" download data-cursor="PDF">
+      <a class="tile t-resume rise" href="../assets/Aditya_Lal_Resume.pdf" download>
         <span class="tile-label mono">Download</span>
         <b class="serif">Resume<br/>(PDF)</b>
         <span class="arrow" aria-hidden="true">↓</span>
@@ -291,12 +286,12 @@
         <span class="tile-label mono">05 · Contact</span>
         <h2 class="huge"><span class="serif">Let's talk</span> data<span class="accent">.</span></h2>
         <div class="contact-row">
-          <button class="email-big" id="copyEmail" type="button" data-cursor="Copy">adityalal87@gmail.com <span class="mono small">click to copy</span></button>
+          <button class="email-big" id="copyEmail" type="button">adityalal87@gmail.com <span class="mono small">click to copy</span></button>
           <div class="links">
-            <a href="https://www.linkedin.com/in/laladitya/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn ↗</a>
-            <a href="https://github.com/adiey26" target="_blank" rel="noopener" data-cursor="Open">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/laladitya/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/adiey26" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="tel:+917014375941">+91 70143 75941</a>
-            <a href="../assets/Aditya_Lal_Resume.pdf" download data-cursor="PDF">Resume ↓</a>
+            <a href="../assets/Aditya_Lal_Resume.pdf" download>Resume ↓</a>
           </div>
         </div>
       </div>

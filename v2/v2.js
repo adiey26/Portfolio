@@ -98,12 +98,12 @@ const sectionSpy = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 ['overview', 'work', 'impact', 'credentials', 'contact'].forEach(id => sectionSpy.observe($(id)));
 
-const trendPath = $('trendPath');
+const scrollLine = $('scrollLine');
 function onScroll() {
   bar.classList.toggle('solid', scrollY > 20);
   if (scrollY < 200) movePill(null);
-  const p = Math.min(1, scrollY / 900 + 0.18);
-  trendPath.style.strokeDashoffset = (1 - p).toFixed(4);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  scrollLine.style.transform = `scaleX(${max > 0 ? (scrollY / max).toFixed(4) : 0})`;
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -270,23 +270,5 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowUp') { e.preventDefault(); pSel = (pSel - 1 + pItems.length) % Math.max(1, pItems.length); renderPalette(); }
   else if (e.key === 'Enter') { e.preventDefault(); runSel(); }
 });
-
-/* ---------- Custom cursor ---------- */
-if (finePointer && !reduceMotion) {
-  document.body.classList.add('has-cursor');
-  const cursor = $('cursor'), dot = cursor.querySelector('.cursor-dot'), ring = cursor.querySelector('.cursor-ring');
-  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; }, { passive: true });
-  (function loop() {
-    rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
-    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
-  })();
-  document.addEventListener('pointerover', e => {
-    const t = e.target.closest('[data-cursor]');
-    cursor.classList.toggle('big', !!t);
-    ring.textContent = t ? t.dataset.cursor : '';
-  });
-}
 
 $('year').textContent = new Date().getFullYear();
